@@ -1,4 +1,4 @@
-# Steer — We ship with AI
+# Steer - We ship with AI
 
 **Un framework de product engineering pour construire des produits avec l'IA, sans perdre de vue l'utilisateur.**
 
@@ -50,4 +50,10 @@ Créé par **Seth Lawson** · [sethlawson.fr](https://sethlawson.fr)
 
 ## Licence
 
-[MIT](LICENSE)
+[![CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/deed.fr)
+
+Steer est sous licence [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
+
+Tu peux le partager et l'adapter, y compris pour un usage commercial, à condition de citer l'auteur :
+
+> Steer, par Seth Lawson — https://sethlawson.fr
