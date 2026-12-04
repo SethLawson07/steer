@@ -1,0 +1,53 @@
+# Steer — We ship with AI
+
+**A product engineering framework for building products with AI, without losing sight of the user.**
+
+[🇫🇷 Version française](README.fr.md)
+
+![Steer framework](assets/Steer_EN.png)
+
+> AI knows how to build. But who listens to the user, decides, and takes responsibility? **We do.**
+
+---
+
+## Why Steer?
+
+AI agents can now write code faster than ever. Building has stopped being the bottleneck. The hard part is building **the right thing**.
+
+Steer keeps the human at the helm. AI provides the engine; we hold the course.
+
+It is based on two proven approaches:
+
+- **Lean Startup**: start from the problem, test hypotheses, learn fast.
+- **Spec-Driven Development (SDD)**: write the spec before the code, and let it guide the AI agents.
+
+## The 5 blocks
+
+| Block | Question | What happens |
+|---|---|---|
+| **What** | What problem, for whom? | Define the user problem and the value to create. |
+| **How** | How will we solve it? | Write the spec before any line of code. |
+| **Build** | Let's build it. | Build with AI agents, guided by the spec. |
+| **Evaluation** | Does it really work? | Measure against the spec and against user value. |
+| **Ship** | What did we learn? | Release, learn from real usage, and keep discovering (continuous discovery). |
+
+Steer is a loop, not a line. Depending on what you learn, you go back to **Build**, **How**, or **What**.
+
+## Getting started
+
+1. Read the article [Introducing Steer](https://sethlawson.fr/2026/12/03/introducing-steer-we-ship-together-with-ai/).
+2. Start your next feature with the **What**: write down the problem and who it is for, before opening your editor.
+3. Write the spec (**How**), then hand it to your AI agent (**Build**).
+4. Evaluate, ship, learn, loop.
+
+## Contributing
+
+Steer is an evolving framework. Feedback, use cases and ideas are welcome: open an issue or a pull request.
+
+## Author
+
+Created by **Seth Lawson** · [sethlawson.fr](https://sethlawson.fr)
+
+## License
+
+[MIT](LICENSE)

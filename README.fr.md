@@ -1,0 +1,53 @@
+# Steer — We ship with AI
+
+**Un framework de product engineering pour construire des produits avec l'IA, sans perdre de vue l'utilisateur.**
+
+[🇬🇧 English version](README.md)
+
+![Framework Steer](assets/Steer_FR.png)
+
+> L'IA sait construire. Mais qui écoute l'utilisateur, décide et en porte la responsabilité ? **Nous.**
+
+---
+
+## Pourquoi Steer ?
+
+Les agents IA écrivent du code plus vite que jamais. Construire n'est plus le goulot d'étranglement. Le plus dur, c'est de construire **la bonne chose**.
+
+Steer garde l'humain aux commandes. L'IA a le moteur, nous tenons le cap.
+
+Il s'appuie sur deux approches éprouvées :
+
+- **Lean Startup** : partir du problème, tester des hypothèses, apprendre vite.
+- **Spec-Driven Development (SDD)** : écrire la spec avant le code, et laisser la spec guider les agents IA.
+
+## Les 5 blocs
+
+| Bloc | Question | Ce qu'on fait |
+|---|---|---|
+| **What** | Quel problème, pour qui ? | Définir le problème utilisateur et la valeur à créer. |
+| **How** | Comment le résoudre ? | Écrire la spec avant la moindre ligne de code. |
+| **Build** | On construit. | Construire avec des agents IA, guidés par la spec. |
+| **Evaluation** | Est-ce que ça marche vraiment ? | Mesurer par rapport à la spec et à la valeur pour l'utilisateur. |
+| **Ship** | Qu'a-t-on appris ? | Livrer, apprendre de l'usage réel et continuer à découvrir (continuous discovery). |
+
+Steer est une boucle, pas une ligne droite. Selon ce qu'on apprend, on revient au **Build**, au **How** ou au **What**.
+
+## Pour commencer
+
+1. Lis l'article [Introducing Steer](https://sethlawson.fr/2026/12/03/introducing-steer-we-ship-together-with-ai/).
+2. Commence ta prochaine fonctionnalité par le **What** : écris le problème et pour qui il se pose, avant d'ouvrir ton éditeur.
+3. Écris la spec (**How**), puis donne-la à ton agent IA (**Build**).
+4. Évalue, livre, apprends, recommence.
+
+## Contribuer
+
+Steer est un framework qui évolue. Les retours, cas d'usage et idées sont les bienvenus : ouvre une issue ou une pull request.
+
+## Auteur
+
+Créé par **Seth Lawson** · [sethlawson.fr](https://sethlawson.fr)
+
+## Licence
+
+[MIT](LICENSE)
