@@ -4,7 +4,7 @@
 
 [🇫🇷 Version française](README.fr.md)
 
-![Steer framework](assets/Steer_FR.png)
+![Steer framework](assets/Steer_EN.png)
 
 > AI knows how to build. But who listens to the user, decides, and takes responsibility? **We do.**
 
