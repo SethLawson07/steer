@@ -1,0 +1,12 @@
+{
+  "name": "steer",
+  "owner": { "name": "Seth Lawson" },
+  "description": "Steer: from an idea to a pull request with AI agents, the human deciding at What, How and Evaluation.",
+  "plugins": [
+    {
+      "name": "steer",
+      "source": "./",
+      "description": "One command, /steer:go: What, How, Build, Evaluation, Ship."
+    }
+  ]
+}

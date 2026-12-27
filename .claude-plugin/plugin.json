@@ -1,0 +1,8 @@
+{
+  "name": "steer",
+  "version": "0.2.0",
+  "description": "Steer: from an idea to a pull request with AI agents, the human deciding at What, How and Evaluation.",
+  "author": { "name": "Seth Lawson", "url": "https://sethlawson.fr" },
+  "repository": "https://github.com/SethLawson07/steer",
+  "license": "CC-BY-4.0"
+}
