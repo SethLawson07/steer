@@ -40,6 +40,24 @@ Steer is a loop, not a line. Depending on what you learn, you go back to **Build
 3. Write the spec (**How**), then hand it to your AI agent (**Build**).
 4. Evaluate, ship, learn, loop.
 
+## Use it with Claude Code
+
+Steer comes as a plugin. In Claude Code, install it once:
+
+```
+/plugin install steer --marketplace SethLawson07/steer
+```
+
+Then, in any project:
+
+```
+/steer:go I want to export my data as CSV
+```
+
+The agents write, test and review the code. **You decide** at What, How and Evaluation: nothing moves on without your approval. Each feature keeps its decisions in `.claude/steer/<name>.md`, and `/steer:go` alone resumes where you left off.
+
+These approvals are instructions given to the agent, not a technical lock: keep your main branch protected.
+
 ## Contributing
 
 Steer is an evolving framework. Feedback, use cases and ideas are welcome: open an issue or a pull request.
