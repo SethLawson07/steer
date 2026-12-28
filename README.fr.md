@@ -48,10 +48,20 @@ Steer existe sous forme de plugin. Dans Claude Code, installe-le une seule fois 
 /plugin install steer --marketplace SethLawson07/steer
 ```
 
-Puis, dans n'importe quel projet :
+Puis, dans ton projet :
 
 ```
-/steer:go je veux exporter mes données en CSV
+/steer:go <ton idée>
+```
+
+Idées pour tester :
+
+```
+/steer:go je paie des abonnements que je n'utilise plus
+```
+
+```
+/steer:go nos clients posent toujours les mêmes questions au support
 ```
 
 Six agents se partagent le travail : l'un propose la solution, un autre écrit les tests fonctionnels avant le code, un autre code en TDD, puis d'autres relisent, vérifient la sécurité si c'est sensible, et essaient le résultat. Le code ajouté ou modifié vise 100 % de couverture.
