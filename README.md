@@ -54,7 +54,11 @@ Then, in any project:
 /steer:go I want to export my data as CSV
 ```
 
-The agents write, test and review the code. **You decide** at What, How and Evaluation: nothing moves on without your approval. Each feature keeps its decisions in `.steer/01_<name>.md`, and `/steer:go` alone shows where each feature stands and resumes where you left off.
+Six agents share the work: one proposes the solution, another writes the functional tests before the code, another codes with TDD, then others review, check security when it is sensitive, and try the result. Added or changed code aims for 100% coverage.
+
+If your request is too big, such as a whole application, Steer splits it into small features and keeps the rest in `.steer/backlog.md`.
+
+**You decide** at What, How and Evaluation: nothing moves on without your approval. Each feature keeps its decisions in `.steer/01_<name>.md`, and `/steer:go` alone shows where each feature stands and resumes where you left off.
 
 Shipping is not enough: after Ship, `/steer:go` comes back to ask what real use has shown. A feature is done only once its value has been checked, or closed without a measure if you decide so.
 

@@ -54,7 +54,11 @@ Puis, dans n'importe quel projet :
 /steer:go je veux exporter mes données en CSV
 ```
 
-Les agents écrivent, testent et relisent le code. **Tu décides** au What, au How et à l'Évaluation : rien n'avance sans ton accord. Chaque fonctionnalité garde ses décisions dans `.steer/01_<nom>.md`, et `/steer:go` seul montre où en est chaque fonctionnalité et reprend là où tu en étais.
+Six agents se partagent le travail : l'un propose la solution, un autre écrit les tests fonctionnels avant le code, un autre code en TDD, puis d'autres relisent, vérifient la sécurité si c'est sensible, et essaient le résultat. Le code ajouté ou modifié vise 100 % de couverture.
+
+Si ta demande est trop grande, comme une appli entière, Steer la découpe en petites fonctionnalités et garde la suite dans `.steer/backlog.md`.
+
+**Tu décides** au What, au How et à l'Évaluation : rien n'avance sans ton accord. Chaque fonctionnalité garde ses décisions dans `.steer/01_<nom>.md`, et `/steer:go` seul montre où en est chaque fonctionnalité et reprend là où tu en étais.
 
 Livrer ne suffit pas : après le Ship, `/steer:go` revient te demander ce que l'usage réel a montré. Une fonctionnalité n'est terminée qu'une fois sa valeur vérifiée, ou close sans mesure si tu le décides.
 
