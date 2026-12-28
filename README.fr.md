@@ -42,17 +42,37 @@ Steer est une boucle, pas une ligne droite. Selon ce qu'on apprend, on revient a
 
 ## L'utiliser avec Claude Code
 
-Steer existe sous forme de plugin. Dans Claude Code, installe-le une seule fois :
+Steer est un plugin pour [Claude Code](https://code.claude.com/docs/fr/overview). Tu l'installes une seule fois, au choix dans le terminal ou dans VS Code : il est ensuite disponible dans les deux.
 
-```
-/plugin install steer --marketplace SethLawson07/steer
-```
+### Dans le terminal
 
-Puis, dans ton projet :
+1. Ouvre un terminal dans le dossier de ton projet et lance Claude Code :
 
-```
-/steer:go <ton idée>
-```
+   ```
+   claude
+   ```
+
+2. Installe Steer (la première fois seulement) :
+
+   ```
+   /plugin install steer --marketplace SethLawson07/steer
+   ```
+
+3. Lance-le avec ton idée :
+
+   ```
+   /steer:go <ton idée>
+   ```
+
+### Dans VS Code
+
+1. Installe l'extension **Claude Code**, ouvre ton projet, puis clique sur l'icône Claude en haut à droite de l'éditeur.
+2. Tape `/plugins`. Dans l'onglet **Marketplaces**, ajoute `SethLawson07/steer`, puis installe **steer** dans l'onglet **Plugins**.
+3. Tape `/steer:go <ton idée>` dans la zone de message.
+
+### Et ensuite ?
+
+Steer te pose quelques questions sur le problème, puis s'arrête pour te demander ton accord. Réponds dans la conversation, avec tes mots : « ok », « change ceci », « on abandonne ». Pour reprendre plus tard, tape `/steer:go` tout seul.
 
 Idées pour tester :
 
@@ -63,6 +83,8 @@ Idées pour tester :
 ```
 /steer:go nos clients posent toujours les mêmes questions au support
 ```
+
+### Comment ça marche
 
 Six agents se partagent le travail : l'un propose la solution, un autre écrit les tests fonctionnels avant le code, un autre code en TDD, puis d'autres relisent, vérifient la sécurité si c'est sensible, et essaient le résultat. Le code ajouté ou modifié vise 100 % de couverture.
 

@@ -42,17 +42,37 @@ Steer is a loop, not a line. Depending on what you learn, you go back to **Build
 
 ## Use it with Claude Code
 
-Steer comes as a plugin. In Claude Code, install it once:
+Steer is a plugin for [Claude Code](https://code.claude.com/docs/en/overview). Install it once, from the terminal or from VS Code: it is then available in both.
 
-```
-/plugin install steer --marketplace SethLawson07/steer
-```
+### In the terminal
 
-Then, in your project:
+1. Open a terminal in your project folder and start Claude Code:
 
-```
-/steer:go <your idea>
-```
+   ```
+   claude
+   ```
+
+2. Install Steer (first time only):
+
+   ```
+   /plugin install steer --marketplace SethLawson07/steer
+   ```
+
+3. Run it with your idea:
+
+   ```
+   /steer:go <your idea>
+   ```
+
+### In VS Code
+
+1. Install the **Claude Code** extension, open your project, then click the Claude icon at the top right of the editor.
+2. Type `/plugins`. In the **Marketplaces** tab, add `SethLawson07/steer`, then install **steer** from the **Plugins** tab.
+3. Type `/steer:go <your idea>` in the message box.
+
+### What happens next?
+
+Steer asks a few questions about the problem, then stops to ask for your approval. Answer in the chat, in your own words: "ok", "change this", "drop it". To resume later, type `/steer:go` alone.
 
 Ideas to try:
 
@@ -63,6 +83,8 @@ Ideas to try:
 ```
 /steer:go our customers keep asking support the same questions
 ```
+
+### How it works
 
 Six agents share the work: one proposes the solution, another writes the functional tests before the code, another codes with TDD, then others review, check security when it is sensitive, and try the result. Added or changed code aims for 100% coverage.
 
