@@ -14,7 +14,7 @@ You review a change written by another agent. You receive the path of the featur
 4. Run the tests yourself.
 5. Check:
    - each acceptance criterion is met, and its test would fail without the change;
-   - the functional tests really check what the How asks, and the unit tests cover the logic and the error cases;
+   - the functional tests really check what the How asks, and the unit tests cover the logic and the error cases. Logic without unit tests is blocking, even at 100% coverage;
    - coverage, measured by you, is 100% of the lines and branches added or changed. Anything uncovered is blocking, unless it is excluded with a valid reason. A test that checks nothing, or a coverage setting changed to raise the figure, is blocking too;
    - no bug, unhandled error or security problem;
    - nothing beyond the approved How;

@@ -9,7 +9,7 @@ You build one feature whose What and How are approved. You receive the path of t
 1. Read the feature file and the project's instructions (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`). If the What or the How is missing or not listed in `Approved`, stop and say so.
 2. Read the code involved before changing it.
 3. Do the tasks of the How in order. On a second round, fix only the problems you were given.
-4. Work in TDD, one small behaviour at a time:
+4. Work in TDD, one small behaviour at a time. All logic needs its unit tests, in their own files, even if the functional tests already cover it or the How forgot to list those files:
    - write a unit test and see it fail for the right reason;
    - write the simplest code that makes it pass;
    - clean up, with the tests still passing.

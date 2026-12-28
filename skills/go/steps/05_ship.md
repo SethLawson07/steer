@@ -6,7 +6,7 @@ Goal: put the feature in the user's hands, then find out whether it brought the 
 
 1. Update the documentation the change affects.
 2. Fill the "Value" section: each success criterion of the What, how it will be measured, and a check date agreed with the human. Observed: "not measured yet".
-3. If a security problem, blocking or minor, is not fixed, warn the human before anything is committed: give the detail in the chat and ask whether to go back to Build or ship anyway. Log the decision without the detail. If they ship anyway:
+3. If anything the security agent reported is not fixed, whatever it is called (blocking, minor or a simple observation), warn the human before anything is committed: give the detail in the chat and ask whether to go back to Build or ship anyway. Log the decision without the detail. If they ship anyway:
    - in the feature file, replace every description of the problem with a neutral line, for example "1 open security problem, to be handled privately": no location, no attack;
    - keep the detail out of the commit message and the pull request description too;
    - suggest a private place to keep it, since it will no longer be in the file;

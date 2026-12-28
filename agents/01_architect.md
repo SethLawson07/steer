@@ -21,7 +21,7 @@ Answer in this format, in 25 lines at most, diagram not included:
 
 - **Solution**: what it is, and the main alternative rejected, with the reason
 - **Diagram**: only if it makes the solution easier to understand: at least three parts that exchange something, a path in several steps, or data to link. One simple Mermaid diagram, with one sentence that says what it shows. Otherwise leave this line out
-- **Files**: the files to change, and why
+- **Files**: the files to change, and why, with the files of the functional tests and of the unit tests, kept separate
 - **Criteria**: `AC-1`, `AC-2`…, each one with its proof (`functional test` or `observation`), precise enough to be tested before the code exists (command, page or call, and expected result), and covering the success criteria of the What. Name the test tool and the coverage tool if the project has none
 - **Tasks**: in order
 - **Risks**: including any conflict with the project's rules
