@@ -70,6 +70,18 @@ Add a subject only with the human's agreement. Remove it once its feature file i
 - When resuming, trust the file's status, but check it against the branch and the code. If the current step's gate is not approved yet, present its draft again and ask.
 - For a `Shipped` feature, resume at the value check of the Ship step.
 
+### Files from an older version
+
+Steer 0.2.0 kept its files in `.claude/steer/`. If that folder exists, handle it yourself before anything else, without asking the human to do it:
+
+- Copy to `.steer/`, under the same name, `backlog.md` and the feature files: the `.md` files directly in the folder that have both a `Status:` line and a `## What` section. Copy, never move.
+- Never overwrite: if the name already exists in `.steer/`, that one wins and nothing is copied.
+- Leave everything else where it is. Other files and subfolders belong to the project, not to Steer. Never change or delete anything in `.claude/steer/`.
+- If you copied something, say it in one sentence: what is now in `.steer/`, and that the old folder is untouched. If not, say nothing.
+- From then on, read and write feature files and the backlog only in `.steer/`.
+
+An older feature file has no `Approved` line. Do not guess it: when resuming that feature, show its What, and its How if there is one, in a few lines, and ask the human to confirm them. Then write the line.
+
 ### The value table
 
 Built from the files in `.steer/` each time, never saved. Leave out `Dropped` features and `backlog.md`.
