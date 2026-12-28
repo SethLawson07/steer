@@ -42,19 +42,59 @@ Steer is a loop, not a line. Depending on what you learn, you go back to **Build
 
 ## Use it with Claude Code
 
-Steer comes as a plugin. In Claude Code, install it once:
+Steer is a plugin for [Claude Code](https://code.claude.com/docs/en/overview). Install it once, from the terminal or from VS Code: it is then available in both.
+
+### In the terminal
+
+1. Open a terminal in your project folder and start Claude Code:
+
+   ```
+   claude
+   ```
+
+2. Install Steer (first time only):
+
+   ```
+   /plugin install steer --marketplace SethLawson07/steer
+   ```
+
+3. Run it with your idea:
+
+   ```
+   /steer:go <your idea>
+   ```
+
+### In VS Code
+
+1. Install the **Claude Code** extension, open your project, then click the Claude icon at the top right of the editor.
+2. Type `/plugins`. In the **Marketplaces** tab, add `SethLawson07/steer`, then install **steer** from the **Plugins** tab.
+3. Type `/steer:go <your idea>` in the message box.
+
+### What happens next?
+
+Steer asks a few questions about the problem, then stops to ask for your approval. Answer in the chat, in your own words: "ok", "change this", "drop it". To resume later, type `/steer:go` alone.
+
+Ideas to try:
 
 ```
-/plugin install steer --marketplace SethLawson07/steer
+/steer:go I pay for subscriptions I no longer use
 ```
 
-Then, in any project:
-
 ```
-/steer:go I want to export my data as CSV
+/steer:go our customers keep asking support the same questions
 ```
 
-The agents write, test and review the code. **You decide** at What, How and Evaluation: nothing moves on without your approval. Each feature keeps its decisions in `.claude/steer/<name>.md`, and `/steer:go` alone resumes where you left off.
+### How it works
+
+Six agents share the work: one proposes the solution, another writes the functional tests before the code, another codes with TDD, then others review, check security when it is sensitive, and try the result. Added or changed code aims for 100% coverage.
+
+If your request is too big, such as a whole application, Steer splits it into small features and keeps the rest in `.steer/backlog.md`.
+
+**You decide** at What, How and Evaluation: nothing moves on without your approval. Each feature keeps its decisions in `.steer/01_<name>.md`, and `/steer:go` alone shows where each feature stands and resumes where you left off.
+
+Shipping is not enough: after Ship, `/steer:go` comes back to ask what real use has shown. A feature is done only once its value has been checked, or closed without a measure if you decide so.
+
+**In a team:** each developer has their own feature and their own branch. Avoid working on the same feature at the same time: teammates review each other's work on the pull request.
 
 These approvals are instructions given to the agent, not a technical lock: keep your main branch protected.
 

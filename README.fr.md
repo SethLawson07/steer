@@ -42,19 +42,59 @@ Steer est une boucle, pas une ligne droite. Selon ce qu'on apprend, on revient a
 
 ## L'utiliser avec Claude Code
 
-Steer existe sous forme de plugin. Dans Claude Code, installe-le une seule fois :
+Steer est un plugin pour [Claude Code](https://code.claude.com/docs/fr/overview). Tu l'installes une seule fois, au choix dans le terminal ou dans VS Code : il est ensuite disponible dans les deux.
+
+### Dans le terminal
+
+1. Ouvre un terminal dans le dossier de ton projet et lance Claude Code :
+
+   ```
+   claude
+   ```
+
+2. Installe Steer (la première fois seulement) :
+
+   ```
+   /plugin install steer --marketplace SethLawson07/steer
+   ```
+
+3. Lance-le avec ton idée :
+
+   ```
+   /steer:go <ton idée>
+   ```
+
+### Dans VS Code
+
+1. Installe l'extension **Claude Code**, ouvre ton projet, puis clique sur l'icône Claude en haut à droite de l'éditeur.
+2. Tape `/plugins`. Dans l'onglet **Marketplaces**, ajoute `SethLawson07/steer`, puis installe **steer** dans l'onglet **Plugins**.
+3. Tape `/steer:go <ton idée>` dans la zone de message.
+
+### Et ensuite ?
+
+Steer te pose quelques questions sur le problème, puis s'arrête pour te demander ton accord. Réponds dans la conversation, avec tes mots : « ok », « change ceci », « on abandonne ». Pour reprendre plus tard, tape `/steer:go` tout seul.
+
+Idées pour tester :
 
 ```
-/plugin install steer --marketplace SethLawson07/steer
+/steer:go je paie des abonnements que je n'utilise plus
 ```
 
-Puis, dans n'importe quel projet :
-
 ```
-/steer:go je veux exporter mes données en CSV
+/steer:go nos clients posent toujours les mêmes questions au support
 ```
 
-Les agents écrivent, testent et relisent le code. **Tu décides** au What, au How et à l'Évaluation : rien n'avance sans ton accord. Chaque fonctionnalité garde ses décisions dans `.claude/steer/<nom>.md`, et `/steer:go` seul reprend là où tu en étais.
+### Comment ça marche
+
+Six agents se partagent le travail : l'un propose la solution, un autre écrit les tests fonctionnels avant le code, un autre code en TDD, puis d'autres relisent, vérifient la sécurité si c'est sensible, et essaient le résultat. Le code ajouté ou modifié vise 100 % de couverture.
+
+Si ta demande est trop grande, comme une appli entière, Steer la découpe en petites fonctionnalités et garde la suite dans `.steer/backlog.md`.
+
+**Tu décides** au What, au How et à l'Évaluation : rien n'avance sans ton accord. Chaque fonctionnalité garde ses décisions dans `.steer/01_<nom>.md`, et `/steer:go` seul montre où en est chaque fonctionnalité et reprend là où tu en étais.
+
+Livrer ne suffit pas : après le Ship, `/steer:go` revient te demander ce que l'usage réel a montré. Une fonctionnalité n'est terminée qu'une fois sa valeur vérifiée, ou close sans mesure si tu le décides.
+
+**En équipe :** chaque dev a sa fonctionnalité et sa branche. Évitez de travailler à plusieurs sur la même fonctionnalité en même temps : la relecture entre collègues se fait sur la pull request.
 
 Ces validations sont des consignes données à l'agent, pas un verrou technique : garde ta branche principale protégée.
 
