@@ -54,7 +54,11 @@ Puis, dans n'importe quel projet :
 /steer:go je veux exporter mes données en CSV
 ```
 
-Les agents écrivent, testent et relisent le code. **Tu décides** au What, au How et à l'Évaluation : rien n'avance sans ton accord. Chaque fonctionnalité garde ses décisions dans `.claude/steer/<nom>.md`, et `/steer:go` seul reprend là où tu en étais.
+Les agents écrivent, testent et relisent le code. **Tu décides** au What, au How et à l'Évaluation : rien n'avance sans ton accord. Chaque fonctionnalité garde ses décisions dans `.steer/01_<nom>.md`, et `/steer:go` seul montre où en est chaque fonctionnalité et reprend là où tu en étais.
+
+Livrer ne suffit pas : après le Ship, `/steer:go` revient te demander ce que l'usage réel a montré. Une fonctionnalité n'est terminée qu'une fois sa valeur vérifiée, ou close sans mesure si tu le décides.
+
+**En équipe :** chaque dev a sa fonctionnalité et sa branche. Évitez de travailler à plusieurs sur la même fonctionnalité en même temps : la relecture entre collègues se fait sur la pull request.
 
 Ces validations sont des consignes données à l'agent, pas un verrou technique : garde ta branche principale protégée.
 

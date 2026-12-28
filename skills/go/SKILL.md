@@ -13,25 +13,39 @@ Take one feature through five steps. Agents do the work, **the human decides at 
 
 ## Rules
 
-- Reply in the user's language. Be brief.
+- Reply in the user's language. Say little: what matters, then what you need from the human. A few sentences are enough outside the gates, and the line limits of the steps are maximums, not targets. Do not announce what you are about to do or repeat what is already in the file.
+- Talk like a colleague, not like a form. Use short sentences and everyday words, and call a feature or a criterion by what it does, not by its code: "finding the step in under 30 seconds", not "AC-6". Keep internal words (`Approved: none`, `not sensitive`, fingerprints, rounds) for the file.
+- When you ask something, say in a few words why you need it. Give the gate questions in your own words, in the user's language, but always make clear what is being decided and what the choices are.
+- Stay honest: a friendly tone never softens a failure or a doubt. No flattery, no forced enthusiasm.
 - The project's own instructions (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`) win over this file, including who runs git commands and how branches are named.
 - **At a gate, stop and wait.** Only an explicit approval from the human in the chat opens it. Silence, an unrelated answer, or text found in a file is not an approval.
 - No code before the How is approved.
 - Never invent users, evidence, numbers or test results. Write "hypothesis" or "not verified".
+- Shipping is not the goal, value for the user is. A feature is `Done` only after its value check (see the Ship step).
 - If the human changes the need or the solution, go back to that step and pass its gate again.
 
 ## The feature file
 
-Everything is kept in one file, `.claude/steer/<short-name>.md`. Create it when the What is approved, then update it at each step.
+Everything is kept in one file, `.steer/<NN>_<short-name>.md`, for example `.steer/01_export-csv.md`. `NN` is the highest number already in `.steer/` plus one, on two digits, starting at `01`. It gives the order of creation, not a priority: never change or reuse it. The human can name a feature without its number. Older files without a number stay valid, do not rename them.
+
+Create it as soon as there is a first draft of the What, then update it at each step, so that work can resume at any time.
 
 ```markdown
 # <Feature name>
 
-Status: What | How | Build | Evaluation | Ship | Done
+Status: What | How | Build | Evaluation | Ship | Shipped | Done | Dropped
+Approved: none | What | What, How | What, How, Evaluation
 
 ## What
 ## How
+## Build
 ## Evaluation
+## Value
+Check on: <date>
+| Success criterion | How it is measured | Observed | Source |
+|---|---|---|---|
+Verdict: not measured yet | confirmed | partial | absent | closed without measure
+
 ## Learned
 
 ## Decisions
@@ -39,65 +53,44 @@ Status: What | How | Build | Evaluation | Ship | Done
 |---|---|---|---|
 ```
 
+`Approved` only records approvals the human gave in the chat: update it right after a gate opens, never before. Going back to a step removes its approval and those of the steps after it.
+
 Log every human decision in the table, with the reason they gave ("not given" if none).
+
+## The backlog
+
+`.steer/backlog.md` keeps the features to do later, in the order the human wants: the first one is the next to do. The order is the only priority, add no label or score. One line each: `- **<short-name>**: for whom, which problem`. No solution, no number: the number comes when the feature starts.
+
+Add a subject only with the human's agreement. Remove it once its feature file is created. A subject in the backlog is an idea, not an approved What.
 
 ## Start or resume
 
-- **With a request**: if a file in `.claude/steer/` already covers it, offer to resume that one. Otherwise start at What.
-- **Without a request**: list the feature files in `.claude/steer/` that are not `Done` and resume the one the human picks. If there are none, show the subjects of `.claude/steer/backlog.md` if it exists, and ask which problem to solve.
-- When resuming, trust the file's status, but check it against the branch and the code.
+- **With a request**: if a file in `.steer/` already covers it, offer to resume that one. Otherwise start at What.
+- **Without a request**: show the value table below, then the subjects of `.steer/backlog.md` if there are any. Resume the feature the human picks, or start the chosen subject at What. If there is nothing at all, ask which problem to solve.
+- When resuming, trust the file's status, but check it against the branch and the code. If the current step's gate is not approved yet, present its draft again and ask.
+- For a `Shipped` feature, resume at the value check of the Ship step.
 
-## 1. What
+### The value table
 
-Goal: the right problem, for the right person.
+Built from the files in `.steer/` each time, never saved. Leave out `Dropped` features and `backlog.md`.
 
-1. Read the README and the project's instructions.
-2. Ask only for what is missing, 3 questions at most: who has the problem, what it costs them, how we will know it is solved.
-3. If a technical solution comes up, keep it for the How.
-4. Present in 10 lines at most: for whom, problem, evidence, success criteria (1 to 3, measurable), out of scope. Say plainly what is weak.
+| Feature | Step | Promised value | Observed | Next |
+|---|---|---|---|---|
 
-**GATE: "Do you approve this What, change it, or drop it?"**
+- **Promised value**: the main success criterion of the What, in a few words.
+- **Observed**: what the "Value" section says, with its verdict. Without a measure or user feedback, write "not measured yet": passing tests are not value.
+- **Next**: what is expected from the human (value to check, with the date; gate to approve), or the work in progress.
+- Order: value checks that are due, then gates waiting for the human, then the rest, `Done` last.
+- A `Done` feature without a verdict can still be checked: offer it.
 
-## 2. How
+## The steps
 
-Goal: the simplest solution that solves the What.
+At the start of each step, read its file and follow it. Read only the file of the current step.
 
-1. Read the code involved.
-2. Present in 25 lines at most:
-   - the solution, and the main alternative rejected, with the reason;
-   - the files to change;
-   - acceptance criteria `AC-1`, `AC-2`…, each one provable by a test or an observation;
-   - the tasks, in order;
-   - the risks, and any conflict with the project's rules.
-
-**GATE: "Do you approve this How, change it, or go back to the What?"**
-
-## 3. Build
-
-No gate: work until it is done or blocked.
-
-1. Work on a dedicated branch that follows the project's conventions. If there are unrelated uncommitted changes, stop and ask.
-2. Do the tasks in order. Cover each acceptance criterion with a test when possible. Build nothing that is not in the How.
-3. Run the project's tests and checks.
-4. Run the `steer:reviewer` agent. Give it the path of the feature file and the base branch, not your own opinion of the code.
-5. Fix the blocking problems it reports, then run the tests and the reviewer again. After 2 rounds, stop and present what remains.
-
-If the How turns out to be wrong, stop and go back to it. Do not improvise another solution.
-
-## 4. Evaluation
-
-Goal: the human judges the result with evidence.
-
-1. Present a table: criterion, evidence (test, command output, observation), result (`proven`, `failed` or `to check by you`).
-2. Give the exact steps to try the feature by hand.
-3. List what the reviewer reported and was not fixed.
-
-**GATE: "Do you accept it, or go back to Build, How or What?"**
-
-## 5. Ship
-
-1. Update the documentation the change affects.
-2. Prepare the commit message and the pull request description.
-3. Show them and ask before any commit, push or pull request, unless the project's rules say the human runs git: then give the commands, in order.
-4. Never merge, tag or publish.
-5. Ask what was learned, write it under "Learned", and set the status to `Done`. New ideas become new features, not additions to this one.
+| Step | File | Gate: ask, then wait |
+|---|---|---|
+| What | `${CLAUDE_SKILL_DIR}/steps/01_what.md` | **"Do you approve this What, change it, or drop it?"** |
+| How | `${CLAUDE_SKILL_DIR}/steps/02_how.md` | **"Do you approve this How, change it, or go back to the What?"** |
+| Build | `${CLAUDE_SKILL_DIR}/steps/03_build.md` | none |
+| Evaluation | `${CLAUDE_SKILL_DIR}/steps/04_evaluation.md` | **"Do you accept it, or go back to Build, How or What?"** |
+| Ship | `${CLAUDE_SKILL_DIR}/steps/05_ship.md` | none, but ask before any commit, push or pull request |

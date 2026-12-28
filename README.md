@@ -54,7 +54,11 @@ Then, in any project:
 /steer:go I want to export my data as CSV
 ```
 
-The agents write, test and review the code. **You decide** at What, How and Evaluation: nothing moves on without your approval. Each feature keeps its decisions in `.claude/steer/<name>.md`, and `/steer:go` alone resumes where you left off.
+The agents write, test and review the code. **You decide** at What, How and Evaluation: nothing moves on without your approval. Each feature keeps its decisions in `.steer/01_<name>.md`, and `/steer:go` alone shows where each feature stands and resumes where you left off.
+
+Shipping is not enough: after Ship, `/steer:go` comes back to ask what real use has shown. A feature is done only once its value has been checked, or closed without a measure if you decide so.
+
+**In a team:** each developer has their own feature and their own branch. Avoid working on the same feature at the same time: teammates review each other's work on the pull request.
 
 These approvals are instructions given to the agent, not a technical lock: keep your main branch protected.
 
