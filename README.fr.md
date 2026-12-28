@@ -84,6 +84,19 @@ Idées pour tester :
 /steer:go nos clients posent toujours les mêmes questions au support
 ```
 
+### Mettre à jour
+
+Dans un terminal, depuis le dossier de ton projet, puis relance Claude Code :
+
+```
+claude plugin marketplace update steer
+claude plugin update steer@steer
+```
+
+Le terminal et VS Code partagent le plugin : une seule mise à jour suffit.
+
+Tes fichiers de suivi restent en place. S'ils viennent de la version 0.2.0 (dossier `.claude/steer/`), `/steer:go` les copie tout seul dans `.steer/`, sans toucher à l'ancien dossier.
+
 ### Comment ça marche
 
 Six agents se partagent le travail : l'un propose la solution, un autre écrit les tests fonctionnels avant le code, un autre code en TDD, puis d'autres relisent, vérifient la sécurité si c'est sensible, et essaient le résultat. Le code ajouté ou modifié vise 100 % de couverture.

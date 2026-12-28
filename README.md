@@ -84,6 +84,19 @@ Ideas to try:
 /steer:go our customers keep asking support the same questions
 ```
 
+### Update
+
+In a terminal, from your project folder, then restart Claude Code:
+
+```
+claude plugin marketplace update steer
+claude plugin update steer@steer
+```
+
+The terminal and VS Code share the plugin: one update is enough.
+
+Your feature files stay in place. If they come from version 0.2.0 (`.claude/steer/` folder), `/steer:go` copies them to `.steer/` by itself and leaves the old folder untouched.
+
 ### How it works
 
 Six agents share the work: one proposes the solution, another writes the functional tests before the code, another codes with TDD, then others review, check security when it is sensitive, and try the result. Added or changed code aims for 100% coverage.
